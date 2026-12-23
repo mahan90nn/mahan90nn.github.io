@@ -31,10 +31,17 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
   transition: background .3s ease, color .3s ease;
+}
+
+main {
+  flex: 1;
 }
 
 /* NAVBAR */
@@ -157,73 +164,50 @@ nav button.active {
 
 /* FOOTER */
 footer {
-  position: relative;
-  margin-top: 20px;
-  padding: 34px 40px;
+  width: 100%;
+  padding: 22px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 16px;
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   background: var(--glass);
   border-top: 1px solid var(--border);
-  box-shadow: 0 -12px 40px rgba(0,0,0,.08);
-}
-
-footer .foot-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-footer .foot-brand .mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  font-size: 15px;
-  color: var(--bg);
-  background: var(--text);
-}
-
-footer .foot-links {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-footer .foot-links a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  transition: all .25s ease;
-}
-
-footer .foot-links a:hover {
-  color: var(--bg);
-  background: var(--text);
-  border-color: var(--text);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,.15);
 }
 
 footer .foot-copy {
-  width: 100%;
-  text-align: center;
   color: var(--muted);
   font-size: 12px;
-  margin-top: 4px;
+  font-weight: 500;
+}
+
+footer .gh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition: all .25s ease;
+}
+
+footer .gh svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+footer .gh:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
 }
 
 /* MAIN */
@@ -255,10 +239,6 @@ main {
   transition: transform .4s ease;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-}
-
 h1 {
   margin: 0;
   font-size: 42px;
@@ -286,23 +266,59 @@ h1 {
 }
 
 /* LINKS */
+.links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
 .links a {
-  display: inline-block;
-  margin-top: 20px;
-  margin-right: 12px;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   text-decoration: none;
   color: var(--text);
   background: var(--glass);
   border: 1px solid var(--border);
-  padding: 10px 18px;
-  border-radius: 999px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 14px;
   transition: .3s;
+}
+
+.links a .gh-mark {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--text);
+}
+
+.links a .gh-mark svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--bg);
 }
 
 .links a:hover {
   transform: translateY(-3px);
   background: var(--text);
   color: var(--bg);
+  border-color: var(--text);
+  box-shadow: 0 10px 26px rgba(0,0,0,.18);
+}
+
+.links a:hover .gh-mark {
+  background: var(--bg);
+}
+
+.links a:hover .gh-mark svg {
+  fill: var(--text);
 }
 
 /* PHOTOS */
@@ -327,14 +343,14 @@ h1 {
 }
 
 .photo.one {
-  top: 60px;
-  right: 80px;
+  top: 40px;
+  right: 0;
   transform: rotate(-5deg);
 }
 
 .photo.two {
-  top: 260px;
-  right: 220px;
+  top: 240px;
+  right: 90px;
   transform: rotate(6deg);
   animation-delay: 2s;
 }
@@ -442,9 +458,7 @@ h1 {
     padding: 14px 20px;
   }
   footer {
-    padding: 24px 20px;
-    justify-content: center;
-    text-align: center;
+    padding: 18px 20px;
   }
 }
 </style>
@@ -487,9 +501,13 @@ h1 {
     </div>
 
     <div class="links">
-      <a href="https://github.com/mahan90nn" target="_blank">GitHub</a>
+      <a href="https://github.com/mahan90nn" target="_blank">
+        <span class="gh-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.26.48-2.71-1.07-2.71-1.07-.36-1.02-.88-1.29-.88-1.29-.72-.54.06-.53.06-.53.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.19-3.67-.89-3.67-3.97 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.9 3.78-3.68 3.97.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </span>
+        GitHub
+      </a>
       <a href="https://rubika.ir/bungeecord" target="_blank">Rubika</a>
-      <a href="https://moonxcraft.ir" target="_blank">Server</a>
     </div>
   </div>
 
@@ -572,17 +590,10 @@ h1 {
 </main>
 
 <footer>
-  <div class="foot-brand">
-    <div class="mark">M</div>
-    Mr_Stable © 2026
-  </div>
-  <div class="foot-links">
-    <a href="https://github.com/mahan90nn" target="_blank">GitHub</a>
-    <a href="https://rubika.ir/bungeecord" target="_blank">Rubika</a>
-    <a href="https://moonxcraft.ir" target="_blank">MoonXCraft</a>
-    <a href="https://trexmine.com" target="_blank">Trexmine</a>
-  </div>
-  <div class="foot-copy">Crafted by Mahan — black, white & glass.</div>
+  <div class="foot-copy">Mr_Stable © 2026 — Crafted in black & white.</div>
+  <a class="gh" href="https://github.com/mahan90nn" target="_blank" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.26.48-2.71-1.07-2.71-1.07-.36-1.02-.88-1.29-.88-1.29-.72-.54.06-.53.06-.53.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.19-3.67-.89-3.67-3.97 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.9 3.78-3.68 3.97.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
 </footer>
 
 <script>

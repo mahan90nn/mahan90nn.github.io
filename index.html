@@ -42,51 +42,188 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 24px 40px;
+  padding: 18px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(16px);
+  gap: 20px;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   background: var(--glass);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 12px 40px rgba(0,0,0,.10);
+}
+
+/* BRAND */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand .mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--bg);
+  background: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+.brand .name {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: .2px;
+}
+
+.brand .name small {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* NAV PILL GROUP */
+nav .navgroup {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
 }
 
 nav button {
-  border: 1px solid var(--border);
+  border: none;
   background: transparent;
-  color: var(--text);
-  padding: 10px 20px;
+  color: var(--muted);
+  padding: 9px 18px;
   border-radius: 999px;
-  margin-left: 10px;
   cursor: pointer;
-  font-size: 14px;
-  transition: all .3s ease;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all .25s ease;
 }
 
-nav button:hover,
+nav button:hover {
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  transform: translateY(-1px);
+}
+
 nav button.active {
   background: var(--text);
   color: var(--bg);
-  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
 }
 
 /* THEME TOGGLE */
 #themeToggle {
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--card);
   color: var(--text);
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 14px;
-  margin-right: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 8px;
   transition: all .3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #themeToggle:hover {
   background: var(--text);
   color: var(--bg);
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+/* FOOTER */
+footer {
+  position: relative;
+  margin-top: 20px;
+  padding: 34px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  background: var(--glass);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -12px 40px rgba(0,0,0,.08);
+}
+
+footer .foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+footer .foot-brand .mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--bg);
+  background: var(--text);
+}
+
+footer .foot-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+footer .foot-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: all .25s ease;
+}
+
+footer .foot-links a:hover {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+
+footer .foot-copy {
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 /* MAIN */
@@ -302,6 +439,12 @@ h1 {
   }
   header {
     flex-wrap: wrap;
+    padding: 14px 20px;
+  }
+  footer {
+    padding: 24px 20px;
+    justify-content: center;
+    text-align: center;
   }
 }
 </style>
@@ -310,13 +453,18 @@ h1 {
 <body>
 
 <header>
-  <strong>Mr_Stable {mahan90nn}</strong>
+  <div class="brand">
+    <div class="mark">M</div>
+    <div class="name">Mr_Stable<small>mahan90nn</small></div>
+  </div>
   <nav>
+    <div class="navgroup">
+      <button class="active" onclick="show('home')">Home</button>
+      <button onclick="show('projects')">Projects</button>
+      <button onclick="show('work')">Work</button>
+      <button onclick="show('contact')">Contact</button>
+    </div>
     <button id="themeToggle">◐ Theme</button>
-    <button class="active" onclick="show('home')">Home</button>
-    <button onclick="show('projects')">Projects</button>
-    <button onclick="show('work')">Work</button>
-    <button onclick="show('contact')">Contact</button>
   </nav>
 </header>
 
@@ -422,6 +570,20 @@ h1 {
 </section>
 
 </main>
+
+<footer>
+  <div class="foot-brand">
+    <div class="mark">M</div>
+    Mr_Stable © 2026
+  </div>
+  <div class="foot-links">
+    <a href="https://github.com/mahan90nn" target="_blank">GitHub</a>
+    <a href="https://rubika.ir/bungeecord" target="_blank">Rubika</a>
+    <a href="https://moonxcraft.ir" target="_blank">MoonXCraft</a>
+    <a href="https://trexmine.com" target="_blank">Trexmine</a>
+  </div>
+  <div class="foot-copy">Crafted by Mahan — black, white & glass.</div>
+</footer>
 
 <script>
 function show(id){

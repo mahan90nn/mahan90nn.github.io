@@ -7,11 +7,21 @@
 
 <style>
 :root {
-  --bg: #f6f7fb;
-  --glass: rgba(255,255,255,0.65);
-  --border: rgba(255,255,255,0.4);
-  --text: #0f172a;
-  --muted: #64748b;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --glass: rgba(255,255,255,0.75);
+  --border: rgba(0,0,0,0.12);
+  --text: #0a0a0a;
+  --muted: #555555;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --glass: rgba(20,20,20,0.75);
+  --border: rgba(255,255,255,0.14);
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
 }
 
 * {
@@ -21,12 +31,10 @@
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top right, #eaefff, transparent 60%),
-    radial-gradient(circle at bottom left, #fdf2f8, transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+  transition: background .3s ease, color .3s ease;
 }
 
 /* NAVBAR */
@@ -39,12 +47,14 @@ header {
   justify-content: space-between;
   align-items: center;
   backdrop-filter: blur(16px);
+  background: var(--glass);
+  border-bottom: 1px solid var(--border);
 }
 
 nav button {
-  border: none;
-  background: var(--glass);
-  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
   padding: 10px 20px;
   border-radius: 999px;
   margin-left: 10px;
@@ -55,7 +65,27 @@ nav button {
 
 nav button:hover,
 nav button.active {
-  background: white;
+  background: var(--text);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+/* THEME TOGGLE */
+#themeToggle {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: all .3s ease;
+}
+
+#themeToggle:hover {
+  background: var(--text);
+  color: var(--bg);
   transform: translateY(-2px);
 }
 
@@ -77,9 +107,9 @@ main {
   gap: 50px;
 }
 
-/* GLASS CARD */
+/* CARD */
 .card {
-  background: var(--glass);
+  background: var(--card);
   backdrop-filter: blur(18px);
   border-radius: 24px;
   padding: 40px;
@@ -113,7 +143,8 @@ h1 {
 .badge {
   padding: 8px 16px;
   border-radius: 999px;
-  background: white;
+  background: var(--glass);
+  border: 1px solid var(--border);
   font-size: 13px;
 }
 
@@ -124,7 +155,8 @@ h1 {
   margin-right: 12px;
   text-decoration: none;
   color: var(--text);
-  background: white;
+  background: var(--glass);
+  border: 1px solid var(--border);
   padding: 10px 18px;
   border-radius: 999px;
   transition: .3s;
@@ -132,6 +164,8 @@ h1 {
 
 .links a:hover {
   transform: translateY(-3px);
+  background: var(--text);
+  color: var(--bg);
 }
 
 /* PHOTOS */
@@ -142,7 +176,8 @@ h1 {
 
 .photo {
   position: absolute;
-  background: white;
+  background: var(--card);
+  border: 1px solid var(--border);
   padding: 14px 14px 28px;
   border-radius: 10px;
   box-shadow: 0 20px 40px rgba(0,0,0,.2);
@@ -176,16 +211,16 @@ h1 {
 
 .project {
   background: var(--glass);
-  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
   padding: 28px;
   border-radius: 20px;
-  border: 1px solid var(--border);
   transition: all .35s ease;
 }
 
 .project:hover {
   transform: translateY(-8px) scale(1.02);
-  background: white;
+  background: var(--card);
+  border-color: var(--text);
 }
 
 .project h3 {
@@ -195,6 +230,49 @@ h1 {
 .project span {
   font-size: 13px;
   color: var(--muted);
+}
+
+/* WORK */
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 24px;
+}
+
+.job {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 20px;
+  transition: all .35s ease;
+}
+
+.job:hover {
+  transform: translateY(-8px) scale(1.02);
+  background: var(--card);
+  border-color: var(--text);
+}
+
+.job h3 {
+  margin: 0 0 6px;
+}
+
+.job .role {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.job a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--muted);
+}
+
+.job a:hover {
+  color: var(--text);
+  border-color: var(--text);
 }
 
 /* ANIMATIONS */
@@ -222,6 +300,9 @@ h1 {
   .photos {
     height: 420px;
   }
+  header {
+    flex-wrap: wrap;
+  }
 }
 </style>
 </head>
@@ -231,8 +312,10 @@ h1 {
 <header>
   <strong>Mr_Stable {mahan90nn}</strong>
   <nav>
+    <button id="themeToggle">◐ Theme</button>
     <button class="active" onclick="show('home')">Home</button>
     <button onclick="show('projects')">Projects</button>
+    <button onclick="show('work')">Work</button>
     <button onclick="show('contact')">Contact</button>
   </nav>
 </header>
@@ -244,14 +327,14 @@ h1 {
   <div class="card">
     <h1>I’m Mahan</h1>
     <p class="subtitle">
-      Developer. Breaking or Fixing Things.  
-      Kinda Working With Stuffs (Pterodactyl,Java,PHP,Python).
+      Developer. Breaking or Fixing Things.
+      Kinda Working With Stuffs (Pterodactyl, Java, PHP, Python).
     </p>
 
     <div class="badges">
       <span class="badge">Java</span>
       <span class="badge">Python</span>
-      <span class="badge">Php</span>
+      <span class="badge">PHP</span>
       <span class="badge">Web</span>
     </div>
 
@@ -270,29 +353,57 @@ h1 {
 
 <!-- PROJECTS -->
 <section id="projects" class="section">
-  <div class="card">
+  <div class="card" style="grid-column: 1 / -1;">
     <h1>Projects</h1>
     <p class="subtitle">Servers & development projects</p>
 
     <div class="projects">
+      <div class="project">
+        <h3>Pulse</h3>
+        <span>Minecraft Plugin</span>
+      </div>
+
+      <div class="project">
+        <h3>WirelessClient</h3>
+        <span>Minecraft Client</span>
+      </div>
+
       <div class="project">
         <h3>MoonXCraft</h3>
         <span>Minecraft Server</span>
       </div>
 
       <div class="project">
-        <h3>Darkness</h3>
-        <span>Minecraft Group</span>
+        <h3>MoonXCraft Site</h3>
+        <span>PHP Website</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section">
+  <div class="card" style="grid-column: 1 / -1;">
+    <h1>Work</h1>
+    <p class="subtitle">Where I work and what I own</p>
+
+    <div class="jobs">
+      <div class="job">
+        <h3>Trexmine Network</h3>
+        <div class="role">Developer</div>
+        <a href="https://trexmine.com" target="_blank">trexmine.com</a>
       </div>
 
-      <div class="project">
-        <h3>DarkClient</h3>
-        <span>Custom Minecraft Client</span>
+      <div class="job">
+        <h3>Logic Development</h3>
+        <div class="role">Owner</div>
+        <a href="https://logicdev.ir" target="_blank">logicdev.ir</a>
       </div>
 
-      <div class="project">
-        <h3>MoonXCraft Website</h3>
-        <span>Web Project</span>
+      <div class="job">
+        <h3>MoonXCraft Network</h3>
+        <div class="role">Founder</div>
+        <a href="https://moonxcraft.ir" target="_blank">moonxcraft.ir</a>
       </div>
     </div>
   </div>
@@ -300,7 +411,7 @@ h1 {
 
 <!-- CONTACT -->
 <section id="contact" class="section">
-  <div class="card">
+  <div class="card" style="grid-column: 1 / -1;">
     <h1>Contact</h1>
     <p class="subtitle">
       GitHub: github.com/mahan90nn <br>
@@ -315,10 +426,26 @@ h1 {
 <script>
 function show(id){
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => { if (b.id !== 'themeToggle') b.classList.remove('active'); });
 
   document.getElementById(id).classList.add('active');
   event.target.classList.add('active');
+}
+
+// THEME: black / white
+const root = document.documentElement;
+let theme = localStorage.getItem('theme') || 'light';
+applyTheme(theme);
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  theme = theme === 'light' ? 'dark' : 'light';
+  localStorage.setItem('theme', theme);
+  applyTheme(theme);
+});
+
+function applyTheme(t){
+  if (t === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
 }
 </script>
 

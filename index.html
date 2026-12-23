@@ -290,7 +290,7 @@ h1 {
   transition: .3s;
 }
 
-.links a .gh-mark {
+.links a .mark {
   width: 22px;
   height: 22px;
   display: grid;
@@ -303,6 +303,12 @@ h1 {
   width: 13px;
   height: 13px;
   fill: var(--bg);
+}
+
+.links a .mark img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
 }
 
 .links a:hover {
@@ -507,7 +513,12 @@ h1 {
         </span>
         GitHub
       </a>
-      <a href="https://rubika.ir/bungeecord" target="_blank">Rubika</a>
+      <a href="https://rubika.ir/bungeecord" target="_blank">
+        <span class="mark rubika-mark" aria-hidden="true">
+          <img src="https://web.rubika.ir/favicon.ico" alt="">
+        </span>
+        Rubika
+      </a>
     </div>
   </div>
 
